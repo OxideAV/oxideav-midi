@@ -3960,17 +3960,21 @@ impl Mixer {
                 let first = usize::from(manager);
                 let last = (first + span).min(NUM_CHANNELS);
                 let mut covered = Vec::new();
-                for ch in first..last {
+                for (ch, profiles) in self.profiles_channel[..last]
+                    .iter_mut()
+                    .enumerate()
+                    .skip(first)
+                {
                     let entry = (profile, manager);
-                    if !self.profiles_channel[ch].contains(&entry) {
+                    if !profiles.contains(&entry) {
                         // A re-enable on the same Manager replaces the
                         // previous span (drop stale Member entries).
-                        self.profiles_channel[ch].push(entry);
+                        profiles.push(entry);
                     }
                     covered.push(ch as u8);
                 }
-                for ch in last..NUM_CHANNELS {
-                    self.profiles_channel[ch].retain(|e| *e != (profile, manager));
+                for profiles in &mut self.profiles_channel[last..] {
+                    profiles.retain(|e| *e != (profile, manager));
                 }
                 covered
             }
