@@ -20,8 +20,8 @@
 //! restarted with a `DCS + NOOP` pair when a gap exceeds 1 048 575
 //! ticks (§3.2.2).
 //!
-//! [`parse`] and [`write`] round-trip the file form; [`ClipFile::to_smf`]
-//! converts a clip into an [`SmfFile`](crate::smf::SmfFile) through the
+//! [`parse`] and [`fn@write`] round-trip the file form; [`ClipFile::to_smf`]
+//! converts a clip into an [`SmfFile`] through the
 //! Appendix-D Default Translation (so the existing SMF scheduler +
 //! 32-voice mixer render `.midi2` content), and [`ClipFile::from_smf`]
 //! builds a clip from an SMF sequence.

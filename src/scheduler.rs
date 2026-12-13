@@ -1,4 +1,4 @@
-//! SMF event scheduler — converts a parsed [`SmfFile`](crate::smf::SmfFile)
+//! SMF event scheduler — converts a parsed [`SmfFile`]
 //! into an absolute-tick, time-ordered event stream and walks it
 //! sample-by-sample against the audio output rate.
 //!
@@ -9,7 +9,7 @@
 //!   in-track) order — matters for "program change followed by note on
 //!   on tick 0".
 //! - The current tempo (microseconds per quarter), updated by every
-//!   [`MetaEvent::Tempo`](crate::smf::MetaEvent::Tempo) we walk past.
+//!   [`MetaEvent::Tempo`] we walk past.
 //!   Default is 500_000 µs/qn (= 120 BPM) per the SMF spec.
 //! - The output sample rate.
 //! - A monotonic playhead in **fractional samples**. Per-tick conversion
@@ -17,7 +17,7 @@
 //!   drift the per-sample alignment.
 //!
 //! The scheduler does *not* render audio — it dispatches into a
-//! [`Mixer`](crate::mixer::Mixer) (`note_on` / `note_off` / control
+//! [`Mixer`] (`note_on` / `note_off` / control
 //! changes) and stops when every track has run past its
 //! End-of-Track. Audio synthesis happens inside the mixer, frame by
 //! frame, between scheduler ticks.

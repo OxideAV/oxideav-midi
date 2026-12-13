@@ -164,7 +164,7 @@ pub trait Voice: Send {
     /// §7.4.11), Per-Note Pitch Bend (§7.4.12), or a Pitch 7.9 / 7.25
     /// note pitch (§7.4.15) resolves to far finer than one cent, and
     /// the mixer hands the exact value here. The default rounds to the
-    /// nearest cent and forwards to [`set_pitch_bend_cents`]
+    /// nearest cent and forwards to `set_pitch_bend_cents`
     /// (`Voice::set_pitch_bend_cents`), so voices that only model
     /// integer cents keep working; the in-tree voices override it and
     /// compute their playback ratio from the fractional value. For an

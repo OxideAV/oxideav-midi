@@ -73,7 +73,7 @@
 //! * **[`downloader`]** — stub that names a planned default bank
 //!   (TimGM6mb) but currently returns [`Error::Unsupported`].
 //!
-//! The decoder factory ([`make_decoder`]) is registered under codec id
+//! The decoder factory (`make_decoder`) is registered under codec id
 //! [`CODEC_ID_STR`] = `"midi"`. Round-3 wires SMF events end-to-end:
 //! `send_packet` parses the SMF and primes the scheduler; `receive_frame`
 //! pulls one chunk of stereo PCM ([`FRAME_SAMPLES`] samples per channel
@@ -84,7 +84,7 @@
 //! [`instruments::tone::ToneInstrument`] — the pure-tone fallback —
 //! so a `.mid` file plays back as audible-but-not-musical sine /
 //! triangle / square waves. To use a real bank, build the decoder by
-//! hand and pass an [`Sf2Instrument`](instruments::sf2::Sf2Instrument)
+//! hand and pass an [`Sf2Instrument`]
 //! to [`MidiDecoder::with_instrument`]; the decoder factory wired into
 //! the registry today does not yet plumb a bank-discovery hook.
 
@@ -214,7 +214,7 @@ impl MidiDecoder {
 
     /// Build a decoder bound to a specific instrument and sample rate.
     /// Use this directly when you have a SoundFont 2 bank loaded and
-    /// want to drive the synth with it; the [`make_decoder`] factory
+    /// want to drive the synth with it; the `make_decoder` factory
     /// (called by the codec registry) builds one with the pure-tone
     /// fallback because there's no instrument-discovery plumbing in
     /// the factory signature yet.

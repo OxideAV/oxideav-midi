@@ -18,7 +18,7 @@
 //!
 //! `form` plays the Complete / Start / Continue / End role (Table 9,
 //! same semantics as SysEx — reused here as
-//! [`DataFormat`](super::data::DataFormat)); a message spans at most 32
+//! [`DataFormat`]); a message spans at most 32
 //! UMPs (§7.5.1). `addrs` selects Channel or Group addressing
 //! ([`FlexAddress`], Table 10).
 

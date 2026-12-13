@@ -547,7 +547,7 @@ pub const DEFAULT_TEMPO_US_PER_QUARTER: u32 = 500_000;
 
 /// A precomputed mapping from absolute division ticks to wall-clock
 /// seconds, folding a file's tempo map against its
-/// [`Division`](crate::smf::Division).
+/// [`Division`].
 ///
 /// Built once via [`SmfFile::tempo_timeline`], then queried repeatedly
 /// with [`tick_to_seconds`](Self::tick_to_seconds) in `O(log n)` per
@@ -1984,7 +1984,7 @@ impl ChannelModeMessage {
 /// Send (CC 93, "default: Chorus Send Level") — are what the mixer's
 /// system effects bus (CA-024) consumes; the other three preserve the
 /// table's "formerly …" historical assignments (Tremolo / Celeste
-/// [Detune] / Phaser depth) as their documented names. Returned by
+/// \[Detune\] / Phaser depth) as their documented names. Returned by
 /// [`ControlChangeEvent::effect_depth`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EffectDepth {
@@ -4377,11 +4377,11 @@ pub struct MmcCommand {
 }
 
 impl MmcCommand {
-    /// Decode this command as a **LOCATE [TARGET]** (`44 06 01 hr mn sc
+    /// Decode this command as a **LOCATE \[TARGET\]** (`44 06 01 hr mn sc
     /// fr ff`) when it is one, returning the target time position as an
     /// [`MmcStandardTime`].
     ///
-    /// Per RP-013 §5 (Format 2 — LOCATE [TARGET]), a LOCATE TARGET carries
+    /// Per RP-013 §5 (Format 2 — LOCATE \[TARGET\]), a LOCATE TARGET carries
     /// `<count=06> 01 hr mn sc fr ff`: a one-byte count, the `0x01`
     /// "TARGET" sub-command, and a five-byte Standard Time Specification.
     /// In [`operands`](MmcCommand::operands) (which excludes the `0x44`
@@ -4424,7 +4424,7 @@ impl MmcCommand {
 /// A decoded **MMC Standard Time Specification** (`hr mn sc fr ff`), per
 /// RP-013 §"STANDARD TIME CODE".
 ///
-/// The five-byte time field shared by the MMC LOCATE [TARGET] and the
+/// The five-byte time field shared by the MMC LOCATE \[TARGET\] and the
 /// timecode Information Fields. The `hr` byte packs the SMPTE frame rate
 /// in bits 5-6 and the hours in bits 0-4; `ff` counts fractional frames
 /// in 1/100-frame units.
@@ -6589,7 +6589,7 @@ impl SmfFile {
     /// Build a [`TempoTimeline`] that converts absolute division ticks
     /// to elapsed wall-clock seconds, folding this file's
     /// [`tempo_map`](Self::tempo_map) against its
-    /// [`Division`](crate::smf::Division).
+    /// [`Division`].
     ///
     /// The timeline starts at the SMF default tempo
     /// ([`DEFAULT_TEMPO_US_PER_QUARTER`] = 120 BPM) and switches at each
@@ -7349,7 +7349,7 @@ impl SmfFile {
     /// unless the originating tool chose to embed one.
     ///
     /// Only `FF 7F` is selected — channel-message `F0` / `F7` SysEx
-    /// events (which travel as [`Event::SysEx`]) are *not* surfaced
+    /// events (which travel as `Event::SysEx`) are *not* surfaced
     /// here; those are part of the wire-event stream rather than the
     /// meta-event family, and downstream consumers route them through
     /// the scheduler's SysEx pump rather than reading them out as a
@@ -8908,7 +8908,7 @@ impl SmfFile {
     /// `is_escape == false` opening a fresh packet and each
     /// subsequent `is_escape == true` appending until the payload
     /// terminates with an `0xF7` end marker. The
-    /// [`MetaEvent::SequencerSpecific`](MetaEvent::SequencerSpecific)
+    /// [`MetaEvent::SequencerSpecific`]
     /// channel — `FF 7F` private payloads, surfaced through
     /// [`SmfFile::sequencer_specifics`] — is *not* selected here;
     /// the two channels carry different semantics (SysEx travels to
@@ -9234,7 +9234,7 @@ impl SmfFile {
     /// tools); index 0 is the first programmable channel ("MIDI
     /// channel 1"). All sixteen entries start from the SMF / GM 1
     /// defaults documented on
-    /// [`channel_snapshot_at`](Self::channel_snapshot_at#defaults).
+    /// [`channel_snapshot_at`](Self::channel_snapshot_at).
     pub fn channel_snapshots_at(&self, tick: u64) -> [SmfChannelSnapshot; 16] {
         let mut snaps: [SmfChannelSnapshot; 16] =
             std::array::from_fn(|_| SmfChannelSnapshot::default());

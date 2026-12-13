@@ -205,7 +205,7 @@ impl ModEnvParams {
     }
 }
 
-/// Filter response shape. The SF2 / DLS path uses [`FilterType::LowPass2P`]
+/// Filter response shape. The SF2 / DLS path uses `FilterType::LowPass2P`
 /// exclusively (both formats hard-code a 2-pole resonant low-pass); SFZ
 /// patches can request any of the six SFZ v1 `fil_type` values via
 /// [`FilterParams::kind`].

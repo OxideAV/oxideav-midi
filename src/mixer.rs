@@ -2,7 +2,7 @@
 //!
 //! Round-3 lives between the [SMF event scheduler](crate::scheduler) and
 //! the [`Decoder`](oxideav_core::Decoder) output. It owns up to
-//! [`MAX_VOICES`] [`Voice`](crate::instruments::Voice) instances at a
+//! [`MAX_VOICES`] [`Voice`] instances at a
 //! time; `note_on` allocates a slot (preempting the oldest still-running
 //! voice when the pool is full), `note_off` triggers the matching
 //! voice's release envelope, and `mix_stereo` walks every live voice to
@@ -1738,9 +1738,9 @@ impl Mixer {
     /// Bank Select pair (GM2 RP-024 §3.3.1). A latched bank MSB of
     /// `78H` switches the channel to a **Rhythm Channel**, `79H` to a
     /// **Melody Channel** (required behaviour on Channels 10/11,
-    /// honoured on every channel per the spec's [optional] clause);
+    /// honoured on every channel per the spec's \[optional\] clause);
     /// any other MSB leaves the channel role unchanged (GM2 defines
-    /// only those two banks). Per §3.3.1's [recommended] paragraph,
+    /// only those two banks). Per §3.3.1's \[recommended\] paragraph,
     /// currently-sounding notes are not released or muted — only new
     /// note-ons pick up the new timbre / role.
     pub fn set_program(&mut self, channel: u8, program: u8) {
@@ -2500,7 +2500,7 @@ impl Mixer {
     /// member-channel notes) for MPE Member. Also recorded in the
     /// channel's Sound Controller snapshot so new notes strike with
     /// the current brightness. Rhythm Channels record but do not route
-    /// (GM2 §3.3.14 [recommended]: "Rhythm Channels shall not respond
+    /// (GM2 §3.3.14 \[recommended\]: "Rhythm Channels shall not respond
     /// to this message").
     pub fn set_timbre(&mut self, channel: u8, value: u8) {
         let ch = channel as usize % NUM_CHANNELS;
@@ -2532,7 +2532,7 @@ impl Mixer {
     /// behavior is left to the manufacturer's discretion" — this synth
     /// treats them as strike-time parameters, matching how its voices
     /// own their envelope state). Rhythm Channels record but do not
-    /// apply (GM2 [recommended]: Rhythm Channels shall not respond).
+    /// apply (GM2 \[recommended\]: Rhythm Channels shall not respond).
     pub fn set_sound_controller(&mut self, channel: u8, controller: u8, value: u8) {
         let ch = channel as usize % NUM_CHANNELS;
         let v = value & 0x7F;
